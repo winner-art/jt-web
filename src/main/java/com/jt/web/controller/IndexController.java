@@ -17,7 +17,6 @@ public class IndexController {
 	@RequestMapping("index")
 	public ModelAndView index(){
         ModelAndView mv = new ModelAndView("index");
-
         // 获取大广告位数据
         mv.addObject("indexAD1", this.indexService.queryIndexAD1());
         
