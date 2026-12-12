@@ -1,0 +1,15 @@
+# 构建输出
+target/
+
+# 编译产物
+*.class
+
+# IDE / 工具配置
+.idea/
+*.iml
+.settings/
+.vscode/
+
+# 系统文件
+.DS_Store
+Thumbs.db
