@@ -1,7 +1,5 @@
 package com.jt.web.controller;
 
-import java.io.UnsupportedEncodingException;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,11 +29,7 @@ public class SearchController {
         mv.addObject("pages", pages);
         mv.addObject("page", page);
         
-        try {
-            keyWords = new String(keyWords.getBytes("ISO-8859-1"), "UTF-8");
-        } catch (UnsupportedEncodingException e) {
-            e.printStackTrace();
-        }
+        // 本地运行容器（Jetty/Tomcat 8+）默认按 UTF-8 解析查询串，无需再做 ISO-8859-1 转码
         mv.addObject("query", keyWords);
         return mv;
     }

@@ -1,39 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.jt.web</groupId>
 	<artifactId>jt-web</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
 	<name>jt-web Maven Webapp</name>
-	<url>http://maven.apache.org</url>
-	<parent>
-		<groupId>com.jt.parent</groupId>
-		<artifactId>jt-parent</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
 
-	</parent>
+	<!--
+		本地 Mock 运行版：
+		1. 移除了不可用的私服父工程 jt-parent 以及 jt-common / jt-manage-pojo 依赖，
+		   对应的类由 src/main/java 下的本地 Mock 实现提供（见 com.jt.common / com.jt.manage 包）。
+		2. 依赖改为显式声明，不再依赖父工程的 dependencyManagement。
+		3. 运行容器由 tomcat7 换成 Jetty 9（tomcat7 无法在 JDK 21 上运行）。
+	-->
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<spring.version>5.3.39</spring.version>
+		<jackson.version>2.15.4</jackson.version>
+		<jetty.version>9.4.54.v20240208</jetty.version>
+	</properties>
+
 	<dependencies>
 		<dependency>
-			<groupId>com.jt.common</groupId>
-			<artifactId>jt-common</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-webmvc</artifactId>
+			<version>${spring.version}</version>
 		</dependency>
+
 		<dependency>
-			<groupId>com.jt.manage</groupId>
-			<artifactId>jt-manage-pojo</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>${jackson.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<version>3.12.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>joda-time</groupId>
+			<artifactId>joda-time</artifactId>
+			<version>2.12.7</version>
+		</dependency>
+
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>
+			<version>4.0.1</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>jstl</artifactId>
+			<version>1.2</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>1.7.36</version>
+		</dependency>
+		<!-- slf4j 的 log4j 绑定，会带入 reload4j（log4j 1.2 API 兼容实现） -->
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-reload4j</artifactId>
+			<version>1.7.36</version>
 		</dependency>
 	</dependencies>
+
 	<build>
+		<finalName>jt-web</finalName>
 		<plugins>
 			<plugin>
-				<groupId>org.apache.tomcat.maven</groupId>
-				<artifactId>tomcat7-maven-plugin</artifactId>
-				<version>2.2</version>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.11.0</version>
 				<configuration>
-					<port>8082</port>
-					<path>/</path>
+					<release>17</release>
 				</configuration>
+			</plugin>
+
+			<!-- 本地运行：mvn jetty:run，访问 http://localhost:8082/ -->
+			<plugin>
+				<groupId>org.eclipse.jetty</groupId>
+				<artifactId>jetty-maven-plugin</artifactId>
+				<version>${jetty.version}</version>
+				<configuration>
+					<webApp>
+						<contextPath>/</contextPath>
+					</webApp>
+					<httpConnector>
+						<port>8082</port>
+					</httpConnector>
+					<scanIntervalSeconds>0</scanIntervalSeconds>
+				</configuration>
+				<dependencies>
+					<!-- JSP 支持 -->
+					<dependency>
+						<groupId>org.eclipse.jetty</groupId>
+						<artifactId>apache-jsp</artifactId>
+						<version>${jetty.version}</version>
+					</dependency>
+				</dependencies>
 			</plugin>
 		</plugins>
 	</build>

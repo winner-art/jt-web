@@ -7,7 +7,8 @@
 
 	<context-param>
 		<param-name>contextConfigLocation</param-name>
-		<param-value>classpath:spring/applicationContext*.xml</param-value>
+		<!-- 本地 Mock 运行：只加载基础配置，跳过依赖 Redis / RabbitMQ / 后端 HttpClient 连接池的配置 -->
+		<param-value>classpath:spring/applicationContext.xml</param-value>
 	</context-param>
 	<!--Spring的ApplicationContext 载入 -->
 	<listener>

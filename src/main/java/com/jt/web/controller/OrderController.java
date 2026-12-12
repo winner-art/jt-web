@@ -18,7 +18,6 @@ import com.jt.web.pojo.User;
 import com.jt.web.service.CartService;
 import com.jt.web.service.ItemService;
 import com.jt.web.service.OrderService;
-import com.jt.web.service.UserService;
 import com.jt.web.threadlocal.UserThreadLocal;
 
 @RequestMapping("order")
@@ -30,9 +29,6 @@ public class OrderController {
 
     @Autowired
     private OrderService orderService;
-
-    @Autowired
-    private UserService userService;
 
     @Autowired
     private CartService cartService;

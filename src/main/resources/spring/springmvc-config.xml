@@ -8,7 +8,10 @@
         http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
 
 	<!-- MVC注解驱动 -->
-	<mvc:annotation-driven/>
+	<!-- Spring 5.x 默认关闭后缀匹配，这里开启，保证 /index.html、/item/1.html 等写法仍能匹配到 @RequestMapping -->
+	<mvc:annotation-driven>
+		<mvc:path-matching suffix-pattern="true" />
+	</mvc:annotation-driven>
 
 	<!-- 配置扫描器，使得@Controller注解生效 -->
 	<context:component-scan base-package="com.jt.web.controller" />
